@@ -1,0 +1,10 @@
+step,rows_before,rows_after,rows_changed,why
+load raw,51949,51949,0,قراءة الملف الخام زي ما هو
+fix data types,51949,51949,0,توحيد أنواع البيانات (تاريخ + أرقام) وتنضيف أسماء الرموز
+"drop duplicate (Ticker, Date)",51949,51949,0,نفس السهم في نفس اليوم مرتين بيكرر الـ Returns
+drop rows missing Close/Adj Close,51949,51949,0,مفيش سعر = مفيش تحليل، وحذفها أأمن من التخمين
+drop non-positive prices,51949,51949,0,سعر سهم صفر أو سالب قيمة غير منطقية
+drop rows with High < Low,51949,51949,0,تناقض منطقي في بيانات اليوم
+"join USD/EGP (asof, 5-day tolerance)",43677,43677,0,إضافة سعر الدولار لكل يوم بدون ما نخسر أو نكرر صفوف
+join market index return,43677,43677,0,عشان نحسب العائد الزائد عن السوق
+analysis_ready (final),43677,43677,0,الداتا النهائية: سهم/يوم

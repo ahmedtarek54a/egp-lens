@@ -1,0 +1,20 @@
+ticker,company,rows,first_date,last_date,missing_price_cells,duplicate_dates,nonpositive_prices,high_below_low,close_outside_high_low,zero_volume_days,abs_return_gt_20pct,max_gap_days
+ABUK.CA,Abu Qir Fertilizers,2701,2016-01-03,2026-12-17,0,0,0,0,22,174,0,10
+CF,CF Industries,2757,2016-01-04,2026-12-18,0,0,0,0,0,0,0,4
+COMI.CA,CIB,2705,2016-01-03,2026-12-17,0,0,0,0,0,136,0,10
+EAST.CA,Eastern Company,2701,2016-01-03,2026-12-17,0,0,0,0,22,196,3,10
+EGP=X,USD/EGP,2854,2016-01-01,2026-12-19,0,0,0,0,7,2854,2,5
+ETEL.CA,Telecom Egypt,2704,2016-01-03,2026-12-17,0,0,0,0,0,169,1,10
+ETN,Eaton,2757,2016-01-04,2026-12-18,0,0,0,0,0,0,1,4
+GS,Goldman Sachs,2757,2016-01-04,2026-12-18,0,0,0,0,0,0,0,4
+HRHO.CA,EFG Holding,2707,2016-01-03,2026-12-17,0,0,0,0,0,160,0,10
+JPM,JPMorgan Chase,2757,2016-01-04,2026-12-18,0,0,0,0,0,0,0,4
+JUFO.CA,Juhayna Food,2701,2016-01-03,2026-12-17,0,0,0,0,58,200,3,10
+PEP,PepsiCo,2757,2016-01-04,2026-12-18,0,0,0,0,0,0,0,4
+PLD,Prologis,2757,2016-01-04,2026-12-18,0,0,0,0,0,0,0,4
+PM,Philip Morris,2757,2016-01-04,2026-12-18,0,0,0,0,0,0,0,4
+SWDY.CA,Elsewedy Electric,2701,2016-01-03,2026-12-17,0,0,0,0,3,167,2,10
+TMGH.CA,Talaat Moustafa Group,2701,2016-01-03,2026-12-17,0,0,0,0,1,167,1,10
+VZ,Verizon,2757,2016-01-04,2026-12-18,0,0,0,0,0,0,0,4
+^CASE30,EGX30 Index,2661,2016-01-03,2026-12-13,0,0,0,0,0,0,0,10
+^GSPC,S&P 500,2757,2016-01-04,2026-12-18,0,0,0,0,0,1,0,4
