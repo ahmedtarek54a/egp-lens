@@ -46,5 +46,6 @@ for c in ["Egypt", "USA"]:
     summ.append(row)
 pd.DataFrame(summ).to_csv(RES / "real_returns_summary.csv", index=False)
 print(f"Real returns written for {min(years)}-{max(years)} ({n} years). Years without CPI left out: {skipped}")
-print("T-bill excess return: " + ("included" if have_tb else "SKIPPED - data/macro/tbill_91d_egypt_annual.csv has no complete years (fill it from CBE/MoF)"))
+miss = [y for y in years if y not in tb.index]
+print("T-bill excess return: " + ("included" if have_tb else f"SKIPPED - T-bill years missing: {miss} (download them from CBE into data/raw/cbe_tbills/ and run src/02b_load_tbills.py)"))
 print(pd.DataFrame(summ)[["Portfolio", "Nominal_Annualized", "Real_Annualized", "Cumulative_Inflation"]].round(4).to_string(index=False))

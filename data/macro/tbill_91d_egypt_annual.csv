@@ -1,1 +1,2 @@
-Year,TBill_91d_Avg_Yield_Pct,Source,Pulled_At
+Year,TBill_91d_Avg_Yield_Pct,Source,Pulled_At,Days_Covered,Coverage_Pct,Auctions,Simple_Mean_Of_Auctions_Pct,First_Auction,Last_Auction
+2016,14.258,"CBE EGP T-Bills Historical Data, 91-day weighted average accepted yield, time-weighted between auctions",2026-12-21,295,80.6,37,14.6403,2016-03-08,2016-12-27
