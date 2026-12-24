@@ -128,6 +128,8 @@ with pd.ExcelWriter(xl, engine="openpyxl") as w:
     ps.to_excel(w, sheet_name="Portfolios", index=False); stocks.to_excel(w, sheet_name="Stocks", index=False)
     kall.to_excel(w, sheet_name="FullHistory_KPI", index=False); periods.to_excel(w, sheet_name="Periods_USD", index=False)
     div.to_excel(w, sheet_name="Diversification", index=False); boot.to_excel(w, sheet_name="Bootstrap", index=False)
+    for nm, f in [("Real_Returns", "real_returns_summary.csv"), ("Real_Returns_by_Year", "real_returns_by_year.csv")]:
+        if (RES / f).exists(): pd.read_csv(RES / f).to_excel(w, sheet_name=nm, index=False)
     sens.to_excel(w, sheet_name="Sensitivity", index=False); chk.to_excel(w, sheet_name="Data_Checks", index=False)
     for ws in w.book.worksheets:
         ws.freeze_panes = "A2"

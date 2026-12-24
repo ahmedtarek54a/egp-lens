@@ -18,6 +18,7 @@ A reproducible analysis of 16 sector-matched stocks (2016-2026), plus a company-
 - Egyptian stocks gained 2,229% in pounds but 229% in dollars, because the dollar rose about 608% against the pound.
 - Two days decide the dollar ranking (the 2016-11-04 and 2024-03-07 floats). Without them Egypt's CAGR is 21.7%, which is an upper bound, so results are shown with and without them.
 - Cross-market correlation is about 0.09. A 50/50 mix cut volatility to 18.2% from 30.3% for Egypt alone.
+- After Egyptian inflation (World Bank annual CPI, calendar years 2016-2025), the annualized EGP return of the Egyptian portfolio was 33.9% nominal and 15.1% real; for the US portfolio 39.4% nominal and 19.8% real. Cumulative inflation over the period was about 354%. This uses annual-average CPI, so treat it as approximate.
 - A block bootstrap (5,000 draws, seed 42) puts the difference in average returns inside an interval that includes zero: the data does not settle which market is better.
 
 **Company level: Talaat Moustafa Group (TMGH), FY2025 audited statements** (`company/tmgh/`)
@@ -34,6 +35,8 @@ run_all.py                      runs the whole pipeline
 src/01_download_data.py         prices, USD/EGP, S&P 500 from Yahoo Finance
 src/02_prepare_data.py          cleaning, joins, returns in three currencies
 src/03_analysis.py              all result tables -> results/*.csv, docs/results_auto.md
+src/03b_real_returns.py         real returns after CPI (and excess over T-bills when loaded)
+data/macro/                     CPI series (filled) and T-bill series (to fill), with sources
 src/04_report.py                periodic or ad hoc report (Excel + PDF) -> reports/
 dashboard/app.py                Streamlit dashboard
 company/tmgh/                   Excel model: statements with page references, earnings-quality
@@ -59,14 +62,14 @@ The EGX30 index is the one manual step: Yahoo Finance returns a single day for i
 - Prices: Yahoo Finance via yfinance, pulled 2026-12-19. EGX30: Investing.com, manual download.
 - TMGH figures: audited consolidated statements FY2025 and company earnings releases; every typed figure carries its source and page in the workbook, with a reliability tag for anything not audited.
 - Survivorship bias (only stocks that still trade) and one stock per sector.
-- Risk-free rate is zero and returns are nominal (no inflation adjustment).
+- The main ratios use a risk-free rate of zero and nominal returns. Real returns use annual-average CPI, which differs from December-to-December inflation when prices move fast. The T-bill series is not loaded yet, so no excess-return or Sharpe-type figures are reported.
 - EAST.CA shows suspicious moves in August 2018 that may be a data error.
 - No trading costs, taxes or currency-transfer limits, which matter to an Egyptian buying US stocks.
 - TMGH scenario inputs are illustrative assumptions; only the FX sensitivity comes from the company.
 
 ## Roadmap
 
-1. Risk-free rate (T-bills / CBE) and CPI for real returns.
+1. Load the 91-day T-bill series (CBE / Ministry of Finance) into `data/macro/` for excess returns, and replace annual CPI with a monthly CPI index.
 2. Automate the EGX30 download and verify EAST.CA against a second source.
 3. Make the dashboard read `results/` instead of recomputing.
 4. Official quarterly statements for TMGH and a quarterly back-test.

@@ -6,3 +6,4 @@
 | 2026-12-20 | Added company/tmgh Excel model (statements, earnings quality, ratios, FX scenarios, back-test, external data) | EGP Lens |
 | 2026-12-21 | Added src/04_report.py (periodic and ad hoc Excel + PDF report), wired into run_all.py | EGP Lens |
 | 2026-12-21 | Moved ticker_test and check notebooks to notebooks/scratch/ | EGP Lens |
+| 2026-12-21 | Added src/03b_real_returns.py and data/macro (annual CPI 2016-2025 from World Bank WDI; T-bill file left empty until an official series is loaded) | EGP Lens |
