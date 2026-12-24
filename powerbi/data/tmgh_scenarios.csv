@@ -1,0 +1,114 @@
+Line,Scenario,Value,Unit
+Average USD/EGP,FY2025A,49.2,EGP per USD
+Average USD/EGP,Devaluation,61.5,EGP per USD
+Average USD/EGP,Stable,49.2,EGP per USD
+Average USD/EGP,EGP appreciation,44.28,EGP per USD
+Real estate development revenue,FY2025A,36705.735436,EGP mn
+Real estate development revenue,Devaluation,47717.4560668,EGP mn
+Real estate development revenue,Stable,44046.8825232,EGP mn
+Real estate development revenue,EGP appreciation,41110.42368832,EGP mn
+Hospitality revenue,FY2025A,14889.682025,EGP mn
+Hospitality revenue,Devaluation,18649.3267363125,EGP mn
+Hospitality revenue,Stable,16378.6502275,EGP mn
+Hospitality revenue,EGP appreciation,15470.379623975,EGP mn
+Recurring-yield and services revenue,FY2025A,10899.726736,EGP mn
+Recurring-yield and services revenue,Devaluation,14714.6310936,EGP mn
+Recurring-yield and services revenue,Stable,13624.65842,EGP mn
+Recurring-yield and services revenue,EGP appreciation,13079.6720832,EGP mn
+Total revenue,FY2025A,62495.144197,EGP mn
+Total revenue,Devaluation,81081.4138967125,EGP mn
+Total revenue,Stable,74050.1911707,EGP mn
+Total revenue,EGP appreciation,69660.475395495,EGP mn
+Gross margin - real estate,FY2025A,0.274080247173937,ratio
+Gross margin - real estate,Devaluation,0.244080247173937,ratio
+Gross margin - real estate,Stable,0.274080247173937,ratio
+Gross margin - real estate,EGP appreciation,0.284080247173937,ratio
+Gross margin - hospitality,FY2025A,0.476106423770322,ratio
+Gross margin - hospitality,Devaluation,0.476106423770322,ratio
+Gross margin - hospitality,Stable,0.476106423770322,ratio
+Gross margin - hospitality,EGP appreciation,0.476106423770322,ratio
+Gross margin - recurring yield and services,FY2025A,0.340009449113954,ratio
+Gross margin - recurring yield and services,Devaluation,0.340009449113954,ratio
+Gross margin - recurring yield and services,Stable,0.340009449113954,ratio
+Gross margin - recurring yield and services,EGP appreciation,0.340009449113954,ratio
+Gross profit,FY2025A,20855.400384,EGP mn
+Gross profit,Devaluation,25529.066341496,EGP mn
+Gross profit,Stable,24502.87363895,EGP mn
+Gross profit,EGP appreciation,23491.4185395432,EGP mn
+Gross margin %,FY2025A,0.33371233320558,ratio
+Gross margin %,Devaluation,0.314857192475908,ratio
+Gross margin %,Stable,0.330895481180678,ratio
+Gross margin %,EGP appreciation,0.337227364673747,ratio
+Investment-property revaluation gains (non-cash),FY2025A,3952.529255,EGP mn
+Investment-property revaluation gains (non-cash),Devaluation,4743.035106,EGP mn
+Investment-property revaluation gains (non-cash),Stable,3952.529255,EGP mn
+Investment-property revaluation gains (non-cash),EGP appreciation,3162.023404,EGP mn
+Other income excl. investment income,FY2025A,1556.205166,EGP mn
+Other income excl. investment income,Devaluation,1556.205166,EGP mn
+Other income excl. investment income,Stable,1556.205166,EGP mn
+Other income excl. investment income,EGP appreciation,1556.205166,EGP mn
+"Opex: G&A, marketing, governmental/other, provisions",FY2025A,-4626.648567,EGP mn
+"Opex: G&A, marketing, governmental/other, provisions",Devaluation,-5783.31070875,EGP mn
+"Opex: G&A, marketing, governmental/other, provisions",Stable,-5181.84639504,EGP mn
+"Opex: G&A, marketing, governmental/other, provisions",EGP appreciation,-5089.3134237,EGP mn
+FX revaluation differences (P&L),FY2025A,-85.720689,EGP mn
+FX revaluation differences (P&L),Devaluation,1903.5260025,EGP mn
+FX revaluation differences (P&L),Stable,0.0,EGP mn
+FX revaluation differences (P&L),EGP appreciation,-761.410401,EGP mn
+Interest and yield income,FY2025A,4178.150397,EGP mn
+Interest and yield income,Devaluation,5001.682116,EGP mn
+Interest and yield income,Stable,4178.150397,EGP mn
+Interest and yield income,EGP appreciation,3354.618678,EGP mn
+Present value discount (in finance income),FY2025A,2149.416483,EGP mn
+Present value discount (in finance income),Devaluation,0.0,EGP mn
+Present value discount (in finance income),Stable,0.0,EGP mn
+Present value discount (in finance income),EGP appreciation,0.0,EGP mn
+Finance cost,FY2025A,-3936.548447,EGP mn
+Finance cost,Devaluation,-4920.68555875,EGP mn
+Finance cost,Stable,-3936.548447,EGP mn
+Finance cost,EGP appreciation,-3542.8936023,EGP mn
+"Associates, depreciation line and goodwill",FY2025A,-389.226839,EGP mn
+"Associates, depreciation line and goodwill",Devaluation,-389.226839,EGP mn
+"Associates, depreciation line and goodwill",Stable,-389.226839,EGP mn
+"Associates, depreciation line and goodwill",EGP appreciation,-389.226839,EGP mn
+Profit before tax,FY2025A,23653.557143,EGP mn
+Profit before tax,Devaluation,27640.291625496,EGP mn
+Profit before tax,Stable,24682.13677591,EGP mn
+Profit before tax,EGP appreciation,21781.4215215432,EGP mn
+Check: FY2025A model minus reported pretax profit (must be 0),FY2025A,0.0,EGP mn
+Income tax (current + deferred),FY2025A,-5451.575661,EGP mn
+Income tax (current + deferred),Devaluation,-6370.42201211115,EGP mn
+Income tax (current + deferred),Stable,-5688.63851198146,EGP mn
+Income tax (current + deferred),EGP appreciation,-5020.09345617461,EGP mn
+Net profit,FY2025A,18201.981482,EGP mn
+Net profit,Devaluation,21269.8696133849,EGP mn
+Net profit,Stable,18993.4982639285,EGP mn
+Net profit,EGP appreciation,16761.3280653686,EGP mn
+Net profit attributable to shareholders of the parent,FY2025A,14383.890306,EGP mn
+Net profit attributable to shareholders of the parent,Devaluation,16808.2508843556,EGP mn
+Net profit attributable to shareholders of the parent,Stable,15009.3766343911,EGP mn
+Net profit attributable to shareholders of the parent,EGP appreciation,13245.4317961788,EGP mn
+"Core pretax profit (excl. revaluation, interest, PV discount, FX, finance cost)",FY2025A,17395.730144,EGP mn
+"Core pretax profit (excl. revaluation, interest, PV discount, FX, finance cost)",Devaluation,20912.733959746,EGP mn
+"Core pretax profit (excl. revaluation, interest, PV discount, FX, finance cost)",Stable,20488.00557091,EGP mn
+"Core pretax profit (excl. revaluation, interest, PV discount, FX, finance cost)",EGP appreciation,19569.0834428432,EGP mn
+Pretax margin,FY2025A,0.378486319968127,ratio
+Pretax margin,Devaluation,0.340895530764994,ratio
+Pretax margin,Stable,0.333316314052626,ratio
+Pretax margin,EGP appreciation,0.312679771389442,ratio
+Core pretax margin,FY2025A,0.278353308365277,ratio
+Core pretax margin,Devaluation,0.257922660134987,ratio
+Core pretax margin,Stable,0.27667728127374,ratio
+Core pretax margin,EGP appreciation,0.280920900004492,ratio
+Profit before tax (USD mn),FY2025A,480.763356565041,USD mn
+Profit before tax (USD mn),Devaluation,449.435636186927,USD mn
+Profit before tax (USD mn),Stable,501.669446664838,USD mn
+Profit before tax (USD mn),EGP appreciation,491.902021715068,USD mn
+Net profit to parent (USD mn),FY2025A,292.35549402439,USD mn
+Net profit to parent (USD mn),Devaluation,273.304892428546,USD mn
+Net profit to parent (USD mn),Stable,305.068630780306,USD mn
+Net profit to parent (USD mn),EGP appreciation,299.128992686965,USD mn
+Core pretax profit (USD mn),FY2025A,353.571750894309,USD mn
+Core pretax profit (USD mn),Devaluation,340.044454630016,USD mn
+Core pretax profit (USD mn),Stable,416.422877457521,USD mn
+Core pretax profit (USD mn),EGP appreciation,441.939553813081,USD mn

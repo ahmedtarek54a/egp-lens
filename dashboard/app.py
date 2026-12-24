@@ -1,249 +1,166 @@
 """
 Dashboard: Egypt vs US stocks (2016 to today).
 Run from the project root:   streamlit run dashboard/app.py
-It only needs data/clean/analysis_ready.csv (made by python run_all.py).
-Every number is calculated here from that file, with the same formulas as src/03_analysis.py.
+Every number in the metrics and tables is read from results/ (made by python run_all.py).
+data/clean/analysis_ready.csv is used only to draw the daily growth and drawdown lines.
 """
 from pathlib import Path
-import numpy as np
 import pandas as pd
 import plotly.express as px
-import plotly.graph_objects as go
 import streamlit as st
 
-st.set_page_config(page_title="Egypt vs US Stocks", layout="wide")
+st.set_page_config(page_title="EGP Lens: Egypt vs US Stocks", layout="wide")
 BASE = Path(__file__).resolve().parents[1]
-COLORS = {"Egypt": "#C8102E", "USA": "#1F4E79"}     # same colours as the EDA notebook
-TD = 252                                             # trading days in a year
+RES = BASE / "results"
+COLORS = {"Egypt": "#C8102E", "USA": "#1F4E79"}
+PCT = ["Total_Return", "CAGR", "Ann_Vol", "Max_Drawdown"]
 
 
-# ------------------------------------------------------------------ data
 @st.cache_data
-def load():
+def read(name, mtime):
+    return pd.read_csv(RES / name)
+
+
+def res(name):
+    p = RES / name
+    if not p.exists():
+        st.error(f"results/{name} is missing. Run: python run_all.py")
+        st.stop()
+    return read(name, p.stat().st_mtime)
+
+
+@st.cache_data
+def daily(mtime):
+    """Equal-weight daily portfolio returns, same formulas as src/03_analysis.py (charts only)."""
     d = pd.read_csv(BASE / "data" / "clean" / "analysis_ready.csv", parse_dates=["Date"])
     d = d.sort_values(["Ticker", "Date"]).reset_index(drop=True)
-    fx = d.groupby("Ticker")["USD_EGP"].pct_change()
-    # US stock return in EGP = (1 + USD return) x change in USD/EGP - 1 (same formula as 03_analysis.py)
-    d["Daily_Return_EGP"] = np.where(d["Currency"] == "EGP", d["Daily_Return"],
-                                     (1 + d["Daily_Return"]) * (1 + fx) - 1)
-    d["Float_Day"] = fx.abs() > 0.30      # the two days USD/EGP jumped (Nov 2016 and Mar 2024)
-    return d
+    fx = d["USD_EGP"] / d.groupby("Ticker")["USD_EGP"].shift()
+    d["Daily_Return_EGP"] = d["Daily_Return"].where(d["Currency"] == "EGP", (1 + d["Daily_Return"]) * fx - 1)
+    d["Float_Day"] = (fx - 1).abs() > 0.30
+    return d[["Date", "Ticker", "Country", "Period", "Float_Day", "Daily_Return_USD", "Daily_Return_EGP"]]
 
 
-def pulled_at():
-    p = BASE / "data" / "raw" / "download_log.csv"
-    return str(pd.read_csv(p)["pulled_at"].iloc[0]) if p.exists() else "unknown"
+def pct(frame, cols):
+    """Format fraction columns as percentages for display."""
+    out = frame.copy()
+    for c in cols:
+        out[c] = out[c].map(lambda v: "n/a" if pd.isna(v) else f"{v:.1%}")
+    return out
 
 
-# ------------------------------------------------------------------ calculations
-def stats(r, ppy=TD):
-    """Total return, CAGR, volatility, return/risk (risk-free = 0) and max drawdown of a return series."""
-    r = r.dropna()
-    if len(r) < 10:
-        return None
-    growth = (1 + r).cumprod().values
-    total = growth[-1] - 1
-    years = (r.index[-1] - r.index[0]).days / 365.25 if ppy == TD else len(r) / ppy
-    vol = r.std() * ppy ** 0.5
-    curve = np.r_[1.0, growth]
-    return {"Total return": total,
-            "CAGR": (1 + total) ** (1 / years) - 1 if years > 0.25 and total > -1 else np.nan,
-            "Volatility": vol,
-            "Return/Risk": r.mean() * ppy / vol if vol > 0 else np.nan,
-            "Max drawdown": (curve / np.maximum.accumulate(curve) - 1).min()}
+def table(frame):
+    st.dataframe(frame, hide_index=True)
 
 
-def fmt(name, v):
-    return "n/a" if pd.isna(v) else (f"{v:.2f}" if name == "Return/Risk" else f"{v:.1%}")
-
-
-def port(frame):
-    """Equal-weight daily return of the stocks in `frame`."""
-    return frame.pivot(index="Date", columns="Ticker", values=col).mean(axis=1).dropna()
-
-
-def monthly(x):
-    """Daily returns -> compounded monthly returns (an empty month stays NaN)."""
-    per = x.index.to_period("M")
-    return ((1 + x).groupby(per).prod() - 1).where(x.groupby(per).count() > 0)
-
-
-def growth_curve(r):
-    return (1 + r).cumprod() * 100
-
-
-# ------------------------------------------------------------------ sidebar filters
-d = load()
-sectors = sorted(d["Sector"].unique())
-periods = sorted(d["Period"].dropna().unique())
-st.sidebar.header("Filters")
-country = st.sidebar.multiselect("Country", list(COLORS), default=list(COLORS))
-sector = st.sidebar.multiselect("Sector", sectors, default=sectors)
-period = st.sidebar.multiselect("Period", periods, default=periods,
-                                help="Economic periods. The first one has only 10 months, read it with care.")
+kpi_base = res("kpi_by_country_period.csv")
+st.sidebar.header("View")
 lens = st.sidebar.radio("Currency view", ["USD", "EGP"],
-                        help="USD = fair comparison between markets. EGP = the Egyptian investor's own view "
-                             "(US stocks are converted with the USD/EGP rate).")
+                        help="USD = fair comparison. EGP = the Egyptian investor's view.")
+period = st.sidebar.selectbox("Period", list(kpi_base["Period"].unique()))
 no_float = st.sidebar.checkbox("Remove the 2 float days (what-if)",
-                               help="Removes the days USD/EGP jumped more than 30% (2016-11-04, 2024-03-07). "
-                                    "A what-if, not reality: it is an upper bound for Egypt in USD.")
+                               help="2016-11-04 and 2024-03-07. An upper bound for Egypt in USD, not reality.")
+suffix = "_excl_float" if no_float else ""
 
-col = "Daily_Return_USD" if lens == "USD" else "Daily_Return_EGP"
-f = d[d["Country"].isin(country) & d["Sector"].isin(sector) & d["Period"].isin(period)].copy()
-if no_float:
-    f.loc[f["Float_Day"], col] = np.nan
+st.title("EGP Lens: Egypt vs US Stocks")
+st.caption(f"{lens} view | {period} | equal-weight portfolios | numbers from results/")
 
-st.title("Egypt vs US Stocks, 2016 to today")
-if f.empty:
-    st.warning("No data for this selection. Choose at least one country, sector and period.")
-    st.stop()
-ports = {c: port(f[f["Country"] == c]) for c in country}
-ports = {c: r for c, r in ports.items() if len(r) > 10}
-if not ports:
-    st.warning("Not enough days for this selection.")
-    st.stop()
-st.caption(f"{f['Ticker'].nunique()} stocks | {len(f):,} rows | view: {lens} | equal-weight portfolios | "
-           f"data pulled {pulled_at()}")
+tabs = st.tabs(["Overview", "FX effect", "Real returns", "Yearly and sectors",
+                "Risk and diversification", "Stocks"])
 
-# one row per stock (used by the sector and drill-down tabs)
-rows = []
-for t, g in f.groupby("Ticker"):
-    s = stats(g.set_index("Date")[col])
-    if s:
-        rows.append({"Ticker": t, "Company": g["Company"].iloc[0], "Country": g["Country"].iloc[0],
-                     "Sector": g["Sector"].iloc[0], **s})
-tbl = pd.DataFrame(rows)
-
-tabs = st.tabs(["Overview", "FX effect", "Yearly and sectors", "Risk and diversification",
-                "Stock drill-down", "About"])
-
-# ------------------------------------------------------------------ 1) overview
 with tabs[0]:
-    for c, r in ports.items():
-        st.subheader(c)
-        s = stats(r)
-        for box, (name, v) in zip(st.columns(5), s.items()):
-            box.metric(name, fmt(name, v))
-    curves = pd.DataFrame({c: growth_curve(r) for c, r in ports.items()})
-    fig = px.line(curves, color_discrete_map=COLORS, title=f"Growth of 100 invested ({lens})")
-    fig.update_layout(yaxis_title="Value of 100", xaxis_title="", legend_title="")
-    st.plotly_chart(fig)
-    st.caption("Takeaway: look at where the lines drop suddenly. Those are the float days.")
-    dd = pd.DataFrame({c: (growth_curve(r) / growth_curve(r).cummax() - 1) * 100 for c, r in ports.items()})
-    fig = px.line(dd, color_discrete_map=COLORS, title="Drawdown: fall from the previous peak")
-    fig.update_layout(yaxis_title="% below previous peak", xaxis_title="", legend_title="")
-    st.plotly_chart(fig)
+    kpi = res(f"kpi_by_country_period{suffix}.csv")
+    sel = kpi[(kpi["Lens"] == lens) & (kpi["Period"] == period)]
+    for _, r in sel.iterrows():
+        st.subheader(r["Country"])
+        boxes = st.columns(5)
+        for box, (label, col) in zip(boxes, [("Total return", "Total_Return"), ("CAGR", "CAGR"),
+                                             ("Volatility", "Ann_Vol"), ("Return/Risk", "Return_Risk"),
+                                             ("Max drawdown", "Max_Drawdown")]):
+            v = r[col]
+            box.metric(label, "n/a" if pd.isna(v) else f"{v:.2f}" if col == "Return_Risk" else f"{v:.1%}")
 
-# ------------------------------------------------------------------ 2) FX effect (Egypt only)
+    p = BASE / "data" / "clean" / "analysis_ready.csv"
+    if p.exists():
+        d = daily(p.stat().st_mtime)
+        col = f"Daily_Return_{lens}"
+        if no_float:
+            d = d.assign(**{col: d[col].mask(d["Float_Day"])})
+        curves = {}
+        for c in COLORS:
+            r = d[d["Country"] == c].pivot(index="Date", columns="Ticker", values=col).mean(axis=1).dropna()
+            if period != "ALL":
+                days = d.drop_duplicates("Date").set_index("Date")["Period"]
+                r = r[days.reindex(r.index).values == period]
+            curves[c] = (1 + r).cumprod() * 100
+        curves = pd.DataFrame(curves)
+        drawdown = (curves / curves.cummax().clip(lower=100) - 1) * 100
+        for data, title, axis in [(curves, f"Growth of 100 invested ({lens})", "Value of 100"),
+                                  (drawdown, "Drawdown from the previous peak", "%")]:
+            fig = px.line(data, color_discrete_map=COLORS, title=title)
+            fig.update_layout(yaxis_title=axis, xaxis_title="", legend_title="")
+            st.plotly_chart(fig)
+    else:
+        st.info("Charts need data/clean/analysis_ready.csv. Run: python run_all.py")
+
 with tabs[1]:
-    st.write("The same Egyptian portfolio in EGP and in USD. Uses the sector and period filters.")
-    eg = d[(d["Country"] == "Egypt") & d["Sector"].isin(sector) & d["Period"].isin(period)].copy()
-    if no_float:
-        eg.loc[eg["Float_Day"], ["Daily_Return", "Daily_Return_USD"]] = np.nan
-    r_egp = eg.pivot(index="Date", columns="Ticker", values="Daily_Return").mean(axis=1).dropna()
-    r_usd = eg.pivot(index="Date", columns="Ticker", values="Daily_Return_USD").mean(axis=1).dropna()
-    both = r_egp.index.intersection(r_usd.index)
-    if len(both) < 10:
-        st.info("Select at least one sector and period with Egyptian stocks.")
-    else:
-        lr, ur = (1 + r_egp[both]).prod() - 1, (1 + r_usd[both]).prod() - 1
-        a, b, c3 = st.columns(3)
-        a.metric("Return in EGP", f"{lr:.1%}")
-        b.metric("Return in USD", f"{ur:.1%}")
-        c3.metric("EGP loss vs USD", f"{(1 + lr) / (1 + ur) - 1:.1%}",
-                  help="(1 + EGP return) / (1 + USD return) - 1")
-        curves = pd.DataFrame({"Egypt in EGP": growth_curve(r_egp[both]), "Egypt in USD": growth_curve(r_usd[both])})
-        fig = px.line(curves, color_discrete_map={"Egypt in EGP": "#E07B00", "Egypt in USD": COLORS["Egypt"]},
-                      title="Same Egyptian portfolio in EGP and in USD (log scale)")
-        fig.update_yaxes(type="log")
-        fig.update_layout(yaxis_title="Value of 100 (log scale)", xaxis_title="", legend_title="")
-        st.plotly_chart(fig)
-        st.caption("The gap opens on the float days and then stays almost parallel: the exchange rate, "
-                   "not the stocks, explains most of it.")
+    st.caption("Egyptian stocks in pounds and in dollars. Float days are included.")
+    fxd = res("fx_decomposition_egypt.csv")
+    sel = fxd[fxd["Period"] == period]
+    port = sel[sel["Item"].str.startswith("EG portfolio")].iloc[0]
+    a, b, c = st.columns(3)
+    a.metric("Return in EGP", f"{port['Local_Return_EGP']:.1%}")
+    b.metric("Return in USD", f"{port['USD_Return']:.1%}")
+    c.metric("EGP depreciation effect", f"{port['EGP_Depreciation']:.1%}")
+    table(pct(sel.drop(columns="Period"), ["Local_Return_EGP", "USD_Return", "EGP_Depreciation"]))
 
-# ------------------------------------------------------------------ 3) yearly returns and sector pairs
 with tabs[2]:
-    y = pd.DataFrame({c: (1 + r).groupby(r.index.year).prod() - 1 for c, r in ports.items()}) * 100
-    fig = px.bar(y, barmode="group", color_discrete_map=COLORS,
-                 title=f"Calendar-year return in {lens} (the first and last years can be partial)")
-    fig.update_layout(yaxis_title="Return, %", xaxis_title="", legend_title="")
+    st.caption("EGP view, full calendar years, float days included. Sidebar filters do not apply here.")
+    s = res("real_returns_summary.csv")
+    cols = ["Nominal_Annualized", "Real_Annualized", "TBill_Annualized", "Annualized_Excess_over_TBill"]
+    table(pct(s[["Portfolio", "First_Year", "Last_Year", *[c for c in cols if c in s]]],
+              [c for c in cols if c in s]))
+    y = res("real_returns_by_year.csv")
+    fig = px.bar(y.assign(Real=y["Real_EGP"] * 100), x="Year", y="Real", color="Portfolio", barmode="group",
+                 color_discrete_map=COLORS, title="Return after Egyptian inflation, %")
     st.plotly_chart(fig)
-    if not tbl.empty:
-        fig = px.bar(tbl.assign(CAGR_pct=tbl["CAGR"] * 100), x="CAGR_pct", y="Sector", color="Country",
-                     barmode="group", orientation="h", color_discrete_map=COLORS, hover_name="Company",
-                     title=f"CAGR in {lens} by sector (one stock per country)")
-        fig.update_layout(xaxis_title="CAGR, % per year", yaxis_title="", legend_title="")
-        st.plotly_chart(fig)
-        st.caption("Each bar is ONE company, so these are examples, not conclusions about whole sectors.")
 
-# ------------------------------------------------------------------ 4) correlation and diversification
 with tabs[3]:
-    piv = f.pivot(index="Date", columns="Ticker", values=col)
-    mon = monthly(piv)
-    corr = mon.corr(min_periods=12)
-    ctry = d.drop_duplicates("Ticker").set_index("Ticker")["Country"]
-    order = sorted(corr.columns, key=lambda t: (ctry[t] != "Egypt", t))
-    if len(order) >= 2 and corr.notna().sum().sum() > 0:
-        eg_t = [t for t in order if ctry[t] == "Egypt"]
-        us_t = [t for t in order if ctry[t] == "USA"]
-        if eg_t and us_t:
-            st.metric("Average correlation, Egyptian stock vs US stock (monthly)",
-                      f"{np.nanmean(corr.loc[eg_t, us_t].values):.2f}",
-                      help="Close to 0 = they move almost independently, so mixing them reduces risk.")
-        fig = px.imshow(corr.loc[order, order], zmin=-1, zmax=1, color_continuous_scale="BrBG",
-                        labels={"color": "Correlation"}, title=f"Correlation of monthly {lens} returns")
-        st.plotly_chart(fig)
-    else:
-        st.info("Need at least two stocks and 12 months to show correlations.")
-    if len(ports) == 2:
-        m = pd.DataFrame({c: monthly(r) for c, r in ports.items()}).dropna()
-        if len(m) >= 12:
-            mix = 0.5 * m["Egypt"] + 0.5 * m["USA"]
-            out = []
-            for name, s in {"Egypt 100%": m["Egypt"], "USA 100%": m["USA"], "50/50 mix": mix}.items():
-                out.append({"Portfolio": name, **{k: fmt(k, v) for k, v in stats(s, 12).items()}})
-            st.subheader("Does mixing both markets reduce risk? (monthly data)")
-            st.dataframe(pd.DataFrame(out), hide_index=True)
-            st.caption("Compare the Volatility column. Try the float-day checkbox: the answer depends on it.")
-    else:
-        st.info("Select both countries to compare Egypt, USA and a 50/50 mix.")
+    st.caption("All periods, float days included. The first and last years can be partial.")
+    y = res("returns_by_year.csv")
+    y = y[y["Lens"] == lens]
+    fig = px.bar(y.assign(Return=y["Return"] * 100), x="Year", y="Return", color="Country", barmode="group",
+                 color_discrete_map=COLORS, title=f"Calendar-year return in {lens}, %")
+    st.plotly_chart(fig)
+    sp = res("sector_pairs.csv")
+    cols = [f"EG_CAGR_{lens}", f"US_CAGR_{lens}"]
+    st.subheader(f"CAGR by sector in {lens} (one company per country)")
+    table(pct(sp[["Sector", "EG_Ticker", "US_Ticker", *cols]], cols))
 
-# ------------------------------------------------------------------ 5) stock drill-down
 with tabs[4]:
-    if tbl.empty:
-        st.info("No stocks for this selection.")
+    st.caption("Monthly data, all periods. The float-day checkbox changes the portfolio table.")
+    div = res(f"diversification{suffix}.csv")
+    div = div[div["Lens"] == lens].drop(columns="Lens")
+    table(pct(div, PCT).round({"Return_Risk": 2}))
+    cs = res("correlation_summary.csv")
+    row = cs[cs["Period"] == period]
+    if not row.empty and pd.notna(row["Cross_Egypt_USA"].iloc[0]):
+        st.metric("Average correlation, Egyptian vs US stock (USD)", f"{row['Cross_Egypt_USA'].iloc[0]:.2f}")
     else:
-        show = tbl.copy()
-        for k in ["Total return", "CAGR", "Volatility", "Return/Risk", "Max drawdown"]:
-            show[k] = show[k].map(lambda v, k=k: fmt(k, v))
-        st.dataframe(show, hide_index=True)
-        pick = st.selectbox("Drill down: choose a stock", tbl["Ticker"])
-        sec = tbl.loc[tbl["Ticker"] == pick, "Sector"].iloc[0]
-        fig = go.Figure()
-        for _, row in tbl[tbl["Sector"] == sec].iterrows():
-            r = f[f["Ticker"] == row["Ticker"]].set_index("Date")[col].dropna()
-            fig.add_scatter(x=r.index, y=growth_curve(r), name=f"{row['Company']} ({row['Ticker']})",
-                            line={"color": COLORS[row["Country"]], "width": 3 if row["Ticker"] == pick else 1.5})
-        fig.update_layout(title=f"{sec}: growth of 100 invested ({lens}), the chosen stock is the thick line",
-                          yaxis_title="Value of 100", xaxis_title="")
-        st.plotly_chart(fig)
+        st.info("Not enough months in this period for a correlation.")
+    corr = res("corr_matrix_monthly_usd.csv").set_index("Ticker")
+    st.plotly_chart(px.imshow(corr, zmin=-1, zmax=1, color_continuous_scale="BrBG",
+                              title="Correlation of monthly USD returns, all periods"))
+    boot = res("bootstrap_return_difference.csv")
+    st.subheader("Egypt minus USA, average return gap (95% bootstrap interval)")
+    cols = ["Mean_Diff_Annualized", "CI95_Low", "CI95_High"]
+    table(pct(boot[boot["Lens"] == lens][["Lens", *cols, "CI_Includes_Zero"]], cols))
 
-# ------------------------------------------------------------------ 6) about
 with tabs[5]:
-    st.markdown(f"""
-**Question:** an Egyptian investor splitting savings between Egyptian (EGX) and US stocks. Which gave the better
-return for the risk since 2016, how much did the pound's fall cost, and does mixing the two markets reduce risk?
+    st.caption("All periods, float days included.")
+    k = res("kpi_by_stock.csv")
+    cols = ["CAGR_Local", "CAGR_USD", "CAGR_EGP", "Vol_USD", "MaxDD_USD"]
+    table(pct(k[["Ticker", "Company", "Country", "Sector", *cols, "RR_USD"]], cols).round({"RR_USD": 2}))
 
-**Data:** 8 EGX and 8 US stocks paired by sector, daily, 2016 to today (Yahoo Finance, pulled {pulled_at()}),
-EGX30 from Investing.com (manual download), USD/EGP rate. Equal-weight portfolios, dividends and splits included.
-
-**How to read it**
-- *USD view* compares the markets fairly. *EGP view* is what an Egyptian investor experienced.
-- The float days (2016-11-04 and 2024-03-07) dominate the USD results. The checkbox shows the what-if without them.
-- Return/Risk uses a risk-free rate of 0, so the EGP view overstates it.
-
-**Limits:** only 16 survivor stocks (survivorship bias), one stock per sector, official exchange rate only, past
-performance does not predict the future. Taxes, fees and capital controls are not included.
-
-**This is an educational analysis, not investment advice.**
-""")
+st.divider()
+st.caption("Limits: 16 surviving stocks, one per sector; no fees or taxes. Return/Risk uses a risk-free rate of 0. "
+           "Historical analysis, not investment advice.")

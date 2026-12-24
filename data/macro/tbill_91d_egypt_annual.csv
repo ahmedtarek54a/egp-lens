@@ -1,2 +1,11 @@
 Year,TBill_91d_Avg_Yield_Pct,Source,Pulled_At,Days_Covered,Coverage_Pct,Auctions,Simple_Mean_Of_Auctions_Pct,First_Auction,Last_Auction
-2016,14.258,"CBE EGP T-Bills Historical Data, 91-day weighted average accepted yield, time-weighted between auctions",2026-12-21,295,80.6,37,14.6403,2016-03-08,2016-12-27
+2016,14.3219,"CBE EGP T-Bills Historical Data, 91-day weighted average accepted yield, time-weighted between auctions",2026-12-21,299,81.7,37,14.6403,2016-03-08,2016-12-31
+2017,19.3781,"CBE EGP T-Bills Historical Data, 91-day weighted average accepted yield, time-weighted between auctions",2026-12-21,365,100.0,52,19.3783,2017-01-01,2017-12-31
+2018,18.8293,"CBE EGP T-Bills Historical Data, 91-day weighted average accepted yield, time-weighted between auctions",2026-12-21,365,100.0,53,18.8071,2018-01-01,2018-12-31
+2019,17.1366,"CBE EGP T-Bills Historical Data, 91-day weighted average accepted yield, time-weighted between auctions",2026-12-21,365,100.0,53,17.1031,2019-01-01,2019-12-31
+2020,13.1607,"CBE EGP T-Bills Historical Data, 91-day weighted average accepted yield, time-weighted between auctions",2026-12-21,366,100.0,51,13.1228,2020-01-01,2020-12-31
+2021,12.7674,"CBE EGP T-Bills Historical Data, 91-day weighted average accepted yield, time-weighted between auctions",2026-12-21,365,100.0,52,12.7592,2021-01-01,2021-12-31
+2022,14.4538,"CBE EGP T-Bills Historical Data, 91-day weighted average accepted yield, time-weighted between auctions",2026-12-21,365,100.0,52,14.4975,2022-01-01,2022-12-31
+2023,23.1135,"CBE EGP T-Bills Historical Data, 91-day weighted average accepted yield, time-weighted between auctions",2026-12-21,365,100.0,52,23.1481,2023-01-01,2023-12-31
+2024,27.8191,"CBE EGP T-Bills Historical Data, 91-day weighted average accepted yield, time-weighted between auctions",2026-12-21,366,100.0,53,27.8396,2024-01-01,2024-12-31
+2025,27.6728,"CBE EGP T-Bills Historical Data, 91-day weighted average accepted yield, time-weighted between auctions",2026-12-21,364,99.7,52,27.6191,2025-01-01,2025-12-30

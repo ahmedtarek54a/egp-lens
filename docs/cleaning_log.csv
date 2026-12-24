@@ -5,6 +5,8 @@ fix data types,51949,51949,0,توحيد أنواع البيانات (تاريخ 
 drop rows missing Close/Adj Close,51949,51949,0,مفيش سعر = مفيش تحليل، وحذفها أأمن من التخمين
 drop non-positive prices,51949,51949,0,سعر سهم صفر أو سالب قيمة غير منطقية
 drop rows with High < Low,51949,51949,0,تناقض منطقي في بيانات اليوم
-"join USD/EGP (asof, 5-day tolerance)",43677,43677,0,إضافة سعر الدولار لكل يوم بدون ما نخسر أو نكرر صفوف
-join market index return,43677,43677,0,عشان نحسب العائد الزائد عن السوق
-analysis_ready (final),43677,43677,0,الداتا النهائية: سهم/يوم
+drop EAST.CA 2018-08-16 (price glitch),51949,51948,-1,Yahoo row scaled by the 1.5 split factor; the next day returns to the normal level
+adjust EAST.CA before 2024-06-02 for bonus shares,2084,2084,0,Bonus issue 0.3452914798; rows before 2024-06-02 were not on the post-bonus price scale
+"join USD/EGP (asof, 5-day tolerance)",43676,43676,0,إضافة سعر الدولار لكل يوم بدون ما نخسر أو نكرر صفوف
+join market index return,43676,43676,0,عشان نحسب العائد الزائد عن السوق
+analysis_ready (final),43676,43676,0,الداتا النهائية: سهم/يوم

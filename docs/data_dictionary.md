@@ -1,6 +1,6 @@
 # Data Dictionary - analysis_ready.csv
 
-Unit of analysis: سهم / يوم تداول | Rows: 43,677 | Period: 2016-01-03 to 2026-12-18
+Unit of analysis: سهم / يوم تداول | Rows: 43,676 | Period: 2016-01-03 to 2026-12-18
 
 | Column | Type | Description |
 |---|---|---|

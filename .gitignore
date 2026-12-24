@@ -4,3 +4,5 @@ data/clean/
 __pycache__/
 .ipynb_checkpoints/
 .vscode/
+
+company/tmgh/sources/

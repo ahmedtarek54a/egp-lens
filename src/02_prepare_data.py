@@ -103,6 +103,23 @@ step("drop non-positive prices", n, len(df), "سعر سهم صفر أو سالب
 n = len(df)
 df = df[df["High"] >= df["Low"]]
 step("drop rows with High < Low", n, len(df), "تناقض منطقي في بيانات اليوم")
+# Known Yahoo glitch: the EAST.CA row of 2018-08-16 is scaled by the 1.5 split factor
+# (open = previous close x 1.5) and the price is back to normal on the next trading day.
+n = len(df)
+glitch = (df["Ticker"] == "EAST.CA") & (df["Date"] == pd.Timestamp("2018-08-16"))
+df = df[~glitch]
+step("drop EAST.CA 2018-08-16 (price glitch)", n, len(df),
+     "Yahoo row scaled by the 1.5 split factor; the next day returns to the normal level")
+
+# EAST.CA bonus shares of June 2024: 0.3452914798 new shares per share (published ratio, ex-date 2024-06-06),
+# factor 1.3452914798. Rows from 2024-06-02 onward are already on the post-bonus scale,
+# but every row before 2024-06-02 is not, which creates a fake -30% on 2024-06-02.
+EAST_BONUS_FACTOR = 1.3452914798
+m = (df["Ticker"] == "EAST.CA") & (df["Date"] < pd.Timestamp("2024-06-02"))
+for c in ["Open", "High", "Low", "Close", "Adj Close"]:
+    df.loc[m, c] = df.loc[m, c] / EAST_BONUS_FACTOR
+step("adjust EAST.CA before 2024-06-02 for bonus shares", m.sum(), m.sum(),
+     "Bonus issue 0.3452914798; rows before 2024-06-02 were not on the post-bonus price scale")
 
 df["Dividends"] = df["Dividends"].fillna(0.0)
 df["Stock Splits"] = df["Stock Splits"].fillna(0.0)

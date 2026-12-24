@@ -17,7 +17,8 @@ All data is public market data (prices, volumes, exchange rates). No personal or
 
 ## Add after running the pipeline
 - EGX30 history comes from Investing.com (manual download on 2026-12-13, ends 2026-12-13) because Yahoo Finance returned only one row. Egyptian stock rows after 2026-12-13 have no index return. Beta and excess return use this file.
-- Outliers: 11 stock-days with |daily return| > 20% are flagged and kept. Four are exactly +20.0% (consistent with a price limit). EAST.CA on 2018-08-16 (+45.6%) and 2018-08-19 (-33.4%) looks like a data error. Removing all 11 changes CAGR by less than 1 percentage point.
+- Outliers: 8 stock-days with |daily return| > 20% are flagged and kept. Four are exactly +20.0% (consistent with a price limit). Removing all 8 changes CAGR by less than 1 percentage point.
+- EAST.CA corrections: the 2018-08-16 row (a Yahoo price glitch) is dropped, and prices before 2024-06-02 are adjusted for the June 2024 bonus shares (ratio 0.3452914798). Both are logged in `cleaning_log.csv`.
 - Float days: USD/EGP rose 71.7% on 2016-11-04 and 60.4% on 2024-03-07 (32 stock-day rows flagged Float_Day). Results are shown with and without these days. The "without" version is an upper bound for Egypt in USD, because Egyptian share prices in EGP adjusted over the following days, not on the same day.
 - Risk-free rate is 0, so EGP return/risk is overstated; USD is the fair lens for comparing markets.
 - Pre-float period has only 10 months: its CAGR is unstable and it has no correlation estimate.

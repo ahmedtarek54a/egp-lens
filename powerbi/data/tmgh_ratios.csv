@@ -1,0 +1,94 @@
+Section,Metric,Year,Value,Definition
+Growth (EGP million),Total revenue,FY2025,62495.144197,Reported
+Growth (EGP million),Total revenue,FY2024,42670.283288,Reported
+Growth (EGP million),Gross profit,FY2025,20855.400384,Reported
+Growth (EGP million),Gross profit,FY2024,14002.196445,Reported
+Growth (EGP million),Operating income (company definition),FY2025,23749.318272,"Includes fair-value gains, other income and FX differences"
+Growth (EGP million),Operating income (company definition),FY2024,16980.534355,"Includes fair-value gains, other income and FX differences"
+Growth (EGP million),Profit before tax,FY2025,23653.557143,Reported
+Growth (EGP million),Profit before tax,FY2024,16490.175692,Reported
+Growth (EGP million),Net profit attributable to parent,FY2025,14383.890306,Reported
+Growth (EGP million),Net profit attributable to parent,FY2024,9025.066065,Reported
+Profitability,Gross margin,FY2025,0.333712333205579,Gross profit / revenue
+Profitability,Gross margin,FY2024,0.328148663801765,Gross profit / revenue
+Profitability,Gross margin - real estate development,FY2025,0.274080247173937,Unit sales
+Profitability,Gross margin - real estate development,FY2024,0.258933250336839,Unit sales
+Profitability,Gross margin - hospitality,FY2025,0.476106423770322,Hotels
+Profitability,Gross margin - hospitality,FY2024,0.475957802100559,Hotels
+Profitability,Gross margin - periodic yield and services,FY2025,0.340009449113954,"Rental, services and other recurring activities"
+Profitability,Gross margin - periodic yield and services,FY2024,0.327811571224168,"Rental, services and other recurring activities"
+Profitability,Operating margin (company definition),FY2025,0.380018617080654,Reported operating income / revenue
+Profitability,Operating margin (company definition),FY2024,0.397947542096009,Reported operating income / revenue
+Profitability,Pretax margin,FY2025,0.378486319968127,
+Profitability,Pretax margin,FY2024,0.386455735029945,
+Profitability,Net margin (total net profit),FY2025,0.291254332090552,Before minority share
+Profitability,Net margin (total net profit),FY2024,0.29926019564513,Before minority share
+Profitability,Net margin (parent share),FY2025,0.230160126691739,
+Profitability,Net margin (parent share),FY2024,0.211507057595235,
+Profitability,Effective tax rate,FY2025,0.230475933410013,Current + deferred tax / pretax
+Profitability,Effective tax rate,FY2024,0.225628788709937,Current + deferred tax / pretax
+Profitability,Share of net profit going to minority holders,FY2025,0.209762392065706,Rose as minority investors joined subsidiaries
+Profitability,Share of net profit going to minority holders,FY2024,0.293233578427366,Rose as minority investors joined subsidiaries
+"Returns and DuPont (consolidated basis, total equity)",ROE - parent (year-end parent equity),FY2025,0.17747465146213,Parent net profit / parent equity at year-end
+"Returns and DuPont (consolidated basis, total equity)",ROE - parent (year-end parent equity),FY2024,0.130507090989424,Parent net profit / parent equity at year-end
+"Returns and DuPont (consolidated basis, total equity)",ROE - parent (average equity),FY2025,0.191528029473674,2024 needs the 2023 balance sheet
+"Returns and DuPont (consolidated basis, total equity)",ROA (net profit / year-end total assets),FY2025,0.0417263981565643,
+"Returns and DuPont (consolidated basis, total equity)",ROA (net profit / year-end total assets),FY2024,0.0359529497902892,
+"Returns and DuPont (consolidated basis, total equity)",DuPont 1: net margin (total net profit / revenue),FY2025,0.291254332090552,
+"Returns and DuPont (consolidated basis, total equity)",DuPont 1: net margin (total net profit / revenue),FY2024,0.29926019564513,
+"Returns and DuPont (consolidated basis, total equity)",DuPont 2: asset turnover (revenue / total assets),FY2025,0.14326447217819,Low for a developer: land and projects sit on the balance sheet for years
+"Returns and DuPont (consolidated basis, total equity)",DuPont 2: asset turnover (revenue / total assets),FY2024,0.120139431549804,Low for a developer: land and projects sit on the balance sheet for years
+"Returns and DuPont (consolidated basis, total equity)",DuPont 3: equity multiplier (total assets / total equity),FY2025,2.76600944374845,
+"Returns and DuPont (consolidated basis, total equity)",DuPont 3: equity multiplier (total assets / total equity),FY2024,2.73462825317513,
+"Returns and DuPont (consolidated basis, total equity)",DuPont ROE on total equity (1 x 2 x 3),FY2025,0.115415611354665,Must equal net profit / total equity
+"Returns and DuPont (consolidated basis, total equity)",DuPont ROE on total equity (1 x 2 x 3),FY2024,0.0983179522815117,Must equal net profit / total equity
+"Returns and DuPont (consolidated basis, total equity)",Check: net profit / total equity,FY2025,0.115415611354665,
+"Returns and DuPont (consolidated basis, total equity)",Check: net profit / total equity,FY2024,0.0983179522815117,
+Liquidity,Current ratio,FY2025,1.36425838369533,Reported current assets / current liabilities
+Liquidity,Current ratio,FY2024,1.36720220487685,Reported current assets / current liabilities
+Liquidity,Customer advances as % of current liabilities,FY2025,0.536579563339278,"Settled by delivering units, not by paying cash"
+Liquidity,Customer advances as % of current liabilities,FY2024,0.473850079096697,"Settled by delivering units, not by paying cash"
+Liquidity,Current ratio excluding customer advances from liabilities,FY2025,2.94388912479948,Analyst view: strips the advances that will be settled with units
+Liquidity,Current ratio excluding customer advances from liabilities,FY2024,2.59850310825784,Analyst view: strips the advances that will be settled with units
+Liquidity,Cash plus time deposits (EGP million),FY2025,73910.202041,Cash + non-current and current time deposits / amortized-cost assets
+Liquidity,Cash plus time deposits (EGP million),FY2024,59814.413831,Cash + non-current and current time deposits / amortized-cost assets
+Liquidity,Cash and deposits / current liabilities,FY2025,0.337015600480447,
+Liquidity,Cash and deposits / current liabilities,FY2024,0.349910382665479,
+Leverage (EGP million unless stated),Bank borrowings and lease liabilities,FY2025,12123.082302,Loans + credit facilities + lease liabilities on the balance sheet
+Leverage (EGP million unless stated),Bank borrowings and lease liabilities,FY2024,9110.911923,Loans + credit facilities + lease liabilities on the balance sheet
+Leverage (EGP million unless stated),Sale-and-leaseback notes payable (outside the borrowings line),FY2025,34400.111459,"Note 25: financing recorded as notes payable, not as loans"
+Leverage (EGP million unless stated),Sale-and-leaseback notes payable (outside the borrowings line),FY2024,21579.531005,"Note 25: financing recorded as notes payable, not as loans"
+Leverage (EGP million unless stated),Borrowings plus sale-and-leaseback notes,FY2025,46523.193761,Debt-like obligations visible in the statements
+Leverage (EGP million unless stated),Borrowings plus sale-and-leaseback notes,FY2024,30690.442928,Debt-like obligations visible in the statements
+Leverage (EGP million unless stated),Net cash (cash and deposits less debt-like obligations),FY2025,27387.00828,Positive = net cash. Excludes customer advances and other operating liabilities
+Leverage (EGP million unless stated),Net cash (cash and deposits less debt-like obligations),FY2024,29123.970903,Positive = net cash. Excludes customer advances and other operating liabilities
+Leverage (EGP million unless stated),Borrowings / total equity,FY2025,0.0768703647331975,
+Leverage (EGP million unless stated),Borrowings / total equity,FY2024,0.0701487911318974,
+Leverage (EGP million unless stated),Debt-like obligations / total equity,FY2025,0.294995512186806,
+Leverage (EGP million unless stated),Debt-like obligations / total equity,FY2024,0.236298790823212,
+Leverage (EGP million unless stated),Interest cover: reported operating income / finance expenses,FY2025,6.21648867881022,Finance expenses from Note 37 (before bank charges)
+Leverage (EGP million unless stated),Interest cover: reported operating income / finance expenses,FY2024,13.3266239124301,Finance expenses from Note 37 (before bank charges)
+Leverage (EGP million unless stated),Interest cover on core profit: (core pretax + finance cost) / finance expenses,FY2025,5.58381789470244,"Core pretax profit from EarningsQuality, before financing"
+Leverage (EGP million unless stated),Interest cover on core profit: (core pretax + finance cost) / finance expenses,FY2024,8.0727512650039,"Core pretax profit from EarningsQuality, before financing"
+Cash conversion,Operating cash flow,FY2025,8688.794247,Reported
+Cash conversion,Operating cash flow,FY2024,44043.279051,Reported
+Cash conversion,Operating cash flow / total net profit,FY2025,0.477354306485389,How much of reported profit turned into operating cash
+Cash conversion,Operating cash flow / total net profit,FY2024,3.44909505426432,How much of reported profit turned into operating cash
+Cash conversion,"Free cash flow (OCF + purchases of fixed assets, investment properties, etc.)",FY2025,-2663.689217,"Capex line as in the cash flow statement; for a developer, project spending also sits inside operating cash flow"
+Cash conversion,"Free cash flow (OCF + purchases of fixed assets, investment properties, etc.)",FY2024,-28534.335485,"Capex line as in the cash flow statement; for a developer, project spending also sits inside operating cash flow"
+Cash conversion,Free cash flow / total net profit,FY2025,-0.146340617895592,
+Cash conversion,Free cash flow / total net profit,FY2024,-2.23456648820514,
+Cash conversion,Other current assets (balance),FY2025,57596.016203,"Advances to contractors/suppliers, deposits with others, prepaid, sundry receivables (Note 19)"
+Cash conversion,Other current assets (balance),FY2024,24792.981062,"Advances to contractors/suppliers, deposits with others, prepaid, sundry receivables (Note 19)"
+Cash conversion,Properties under development (balance),FY2025,130058.872016,Main inventory of a developer
+Cash conversion,Properties under development (balance),FY2024,104117.856511,Main inventory of a developer
+Cash conversion,Customer advances (balance),FY2025,117676.166566,Cash collected ahead of delivery
+Cash conversion,Customer advances (balance),FY2024,81000.925177,Cash collected ahead of delivery
+Cash conversion,Cash contributed by non-controlling interests (financing),FY2025,14635.442464,Source of funds behind the jump in cash and minority interest
+Cash conversion,Cash contributed by non-controlling interests (financing),FY2024,60817.602349,Source of funds behind the jump in cash and minority interest
+Segments (tourism = hospitality; the last two rows exist for 2025 only),Hospitality share of revenue,FY2025,0.238253422986978,
+Segments (tourism = hospitality; the last two rows exist for 2025 only),Hospitality share of revenue,FY2024,0.269426610350935,
+Segments (tourism = hospitality; the last two rows exist for 2025 only),Hospitality share of gross profit,FY2025,0.339915471747004,
+Segments (tourism = hospitality; the last two rows exist for 2025 only),Hospitality share of gross profit,FY2024,0.390785370887574,
+Segments (tourism = hospitality; the last two rows exist for 2025 only),Tourism segment share of net profit,FY2025,0.315789904834494,Segment table in Note 33 (2025 only)
+Segments (tourism = hospitality; the last two rows exist for 2025 only),Tourism segment share of total assets,FY2025,0.266476781498988,Segment assets include financial investments
